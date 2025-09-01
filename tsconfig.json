@@ -1,0 +1,69 @@
+{
+  "compilerOptions": {
+    /* Runtime & modules */
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "moduleDetection": "force",
+    "isolatedModules": true,
+    "noEmit": true,
+
+    /* Libraries & types */
+    "lib": ["ES2022", "DOM"],
+    "types": ["node", "@cucumber/cucumber", "playwright"],
+
+    /* Interop & DX */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+
+    /* Strictness */
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+
+    /* Source layout */
+    "rootDir": ".",
+    "outDir": "dist",
+
+    /* Debugging / comments */
+    "sourceMap": false,
+    "removeComments": false,
+    "preserveConstEnums": true,
+
+    /* Path aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@scripts/*": ["src/scripts/*"],
+      "@features/*": ["src/features/*"],
+      "@steps/*": ["src/steps/*"],
+      "@support/*": ["src/support/*"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.mts",
+    "scripts/**/*.ts",
+    "*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "reports",
+    "coverage",
+    "test-results",
+    "playwright-report",
+    "**/*.spec.ts",
+    "**/*.test.ts"
+  ]
+}

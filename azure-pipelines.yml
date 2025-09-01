@@ -1,0 +1,73 @@
+trigger:
+  branches:
+    include: [ main ]
+
+pr:
+  branches:
+    include: [ '*' ]
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  NODE_VERSION: '20.x'
+  CI: 'true'
+  # Your config uses env switches; set sane CI defaults:
+  PARALLEL: 1   # keep 1 so a single junit file isn't clobbered
+  RETRY: 1      # you already do (isCI ? 1 : 0); explicit here is fine
+  TAGS: 'not @wip'
+  # FEATURE_PATH: 'src/features/**/*.feature'   # only set if you want to override
+  # STEP_PATH: 'src/steps/**/*.steps.ts'        # only set if you want to override
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '$(NODE_VERSION)'
+    displayName: 'Use Node $(NODE_VERSION)'
+
+  - task: Cache@2
+    displayName: 'Cache npm'
+    inputs:
+      key: 'npm | "$(Agent.OS)" | package-lock.json'
+      restoreKeys: |
+        npm | "$(Agent.OS)"
+      path: '$(Pipeline.Workspace)/.npm'
+
+  - script: |
+      npm ci --cache $(Pipeline.Workspace)/.npm --prefer-offline
+    displayName: 'npm ci'
+
+  - script: |
+      npx playwright install --with-deps
+    displayName: 'Install Playwright browsers & deps'
+
+  - script: |
+      mkdir -p reports/cucumber
+      echo "Running with TAGS='$(TAGS)' PARALLEL=$(PARALLEL) RETRY=$(RETRY)"
+      # Cucumber will read RETRY/PARALLEL in your config via process.env.*
+      npm run test:cucumber
+    displayName: 'Run Cucumber (JSON/HTML/JUnit)'
+
+  - task: PublishTestResults@2
+    displayName: 'Publish Test Results (JUnit)'
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'reports/cucumber/cucumber_report.xml'
+      failTaskOnFailedTests: true
+      testRunTitle: 'Cucumber Playwright'
+
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Cucumber Reports'
+    inputs:
+      PathtoPublish: 'reports/cucumber'
+      ArtifactName: 'cucumber-reports'
+      publishLocation: 'Container'
+
+  # If your hooks save screenshots/videos/traces (e.g., test-results/)
+  - task: PublishBuildArtifacts@1
+    condition: succeededOrFailed()
+    displayName: 'Publish Playwright Evidence'
+    inputs:
+      PathtoPublish: 'test-results'
+      ArtifactName: 'test-results'
+      publishLocation: 'Container'

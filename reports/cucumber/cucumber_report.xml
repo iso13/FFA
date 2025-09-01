@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="85.067" tests="8" skipped="0" failures="7" errors="0" timestamp="2025-09-01T20:00:31.908Z">
+  <testcase classname="Create A Policy" name="Create and issue a new policy for &lt;LineOfBusiness> - #1.1: Create and issue a new policy for Personal Auto" time="8.244">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And underwriting data for Personal Auto eligibility is available............undefined
+When the Policy Admin starts a new policy transaction for line of business "Personal Auto"..undefined
+And enters policy details including effective date and coverage information..undefined
+And completes all required risk information for Personal Auto...............undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue a Personal Auto policy successfully............undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Create A Policy" name="Create and issue a new policy for &lt;LineOfBusiness> - #1.2: Create and issue a new policy for Recreational Vehicle" time="1.697">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And underwriting data for Recreational Vehicle eligibility is available.....undefined
+When the Policy Admin starts a new policy transaction for line of business "Recreational Vehicle"..undefined
+And enters policy details including effective date and coverage information..undefined
+And completes all required risk information for Recreational Vehicle........undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue a Recreational Vehicle policy successfully.....undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Create A Policy" name="Create and issue a new policy for &lt;LineOfBusiness> - #1.3: Create and issue a new policy for Motor Cycle" time="1.618">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And underwriting data for Motor Cycle eligibility is available..............undefined
+When the Policy Admin starts a new policy transaction for line of business "Motor Cycle"..undefined
+And enters policy details including effective date and coverage information..undefined
+And completes all required risk information for Motor Cycle.................undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue a Motor Cycle policy successfully..............undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Create A Policy" name="Create and issue a new policy for &lt;LineOfBusiness> - #1.4: Create and issue a new policy for Farm" time="1.453">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And underwriting data for Farm eligibility is available.....................undefined
+When the Policy Admin starts a new policy transaction for line of business "Farm"..undefined
+And enters policy details including effective date and coverage information..undefined
+And completes all required risk information for Farm........................undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue a Farm policy successfully.....................undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Create A Policy" name="Create and issue a new policy for &lt;LineOfBusiness> - #1.5: Create and issue a new policy for Town" time="1.539">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And underwriting data for Town eligibility is available.....................undefined
+When the Policy Admin starts a new policy transaction for line of business "Town"..undefined
+And enters policy details including effective date and coverage information..undefined
+And completes all required risk information for Town........................undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue a Town policy successfully.....................undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Create A Policy" name="Create and issue a Personal Umbrella policy" time="1.402">
+    <failure/>
+    <system-out><![CDATA[Given a "Policy Admin" is logged into "PolicyCenter"........................undefined
+And the customer account exists with required personal details..............undefined
+And the customer has at least one eligible underlying Auto or Home policy...undefined
+And underwriting data for Personal Umbrella eligibility is available........undefined
+When the Policy Admin starts a new policy transaction for line of business "Personal Umbrella"..undefined
+And enters umbrella policy details including effective date and liability coverage limits..undefined
+And associates required underlying policies for eligibility.................undefined
+And completes additional risk information specific to umbrella coverage.....undefined
+And requests a quote........................................................undefined
+And the Policy Admin binds the policy.......................................undefined
+Then the system should issue the Personal Umbrella policy successfully......undefined
+And the issued policy should appear in the customer’s account summary.......undefined]]></system-out>
+  </testcase>
+  <testcase classname="Validate Accessibility" name="Validate a11y for a site" time="3.383">
+    <system-out><![CDATA[Given I go to the following "https://www.a11yproject.com"...................passed
+When I run the a11y check...................................................passed
+Then I should not see any violations........................................passed]]></system-out>
+  </testcase>
+  <testcase classname="Access SSO Site" name="Successfully access SSO protected site" time="61.598">
+    <failure type="TimeoutError" message="page.goto: Timeout 30000ms exceeded.&#xA;Call log:&#xA;  [2m- navigating to &quot;https://bc-qa-gwcpdev.fmne.beta1-needle.guidewire.net/&quot;, waiting until &quot;load&quot;[22m&#xA;"><![CDATA[    at PlaywrightWorld.<anonymous> (/Users/dtran/Work/FFA/src/steps/sso.steps.ts:24:19)]]></failure>
+    <system-out><![CDATA[Given I go to "BillingCenter"...............................................failed
+Then I should be able to see the site for 15s...............................skipped]]></system-out>
+  </testcase>
+</testsuite>

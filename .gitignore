@@ -1,0 +1,40 @@
+# Node / OS
+node_modules/
+.DS_Store
+.env
+
+# Build / output
+dist/**
+coverage/**
+reports/**
+.playwright/**
+artifacts/
+allure-report/
+build/
+videos/
+docs/*.log
+docs/*.logs
+
+# Keep selected report docs
+!reports/archive/**
+!reports/.gitkeep
+!reports/README.md
+
+# Large/local assets
+src/support/model/pretrained-model/weights.bin
+src/support/model/pretrained-model/model.json
+src/support/apiKey
+
+# Optional: ignore maps/typings
+**/*.js.map
+**/*.d.ts
+
+# Authentication and browser state - NEVER commit these
+auth-state.json
+test-browser-profile/
+*.auth-state.json
+
+# Don't accidentally commit if you copy Chrome profiles
+User Data/
+Application Support/Google/Chrome/
+.config/google-chrome/
